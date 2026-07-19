@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CASHWOLF — The Lone Wolf of the Crypto Wilderness 🐺💵</title>
+<meta name="description" content="CASHWOLF ($CASHWOLF) — sad eyes, sharp instincts, and a hunger for green. The lone wolf is ready to hunt the next big move on Robinhood." />
+<link rel="icon" href="logo.png" />
+
+<!-- Open Graph -->
+<meta property="og:title" content="CASHWOLF — Hunt The Next Big Move" />
+<meta property="og:description" content="The lovable lone wolf of the crypto wilderness. Turning tears into determination. 🐺💵" />
+<meta property="og:image" content="banner.png" />
+<meta property="og:type" content="website" />
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Luckiest+Guy&family=Bricolage+Grotesque:wght@600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink:    '#0a0f0b',
+          money:  '#39c04a',
+          neon:   '#4dff5a',
+          gold:   '#f5c518',
+          gold2:  '#c9971a',
+          cream:  '#fff8e6',
+          forest: '#0d2417',
+        },
+        fontFamily: {
+          bang: ['Bangers', 'cursive'],
+          lucky: ['"Luckiest Guy"', 'cursive'],
+          bric: ['"Bricolage Grotesque"', 'sans-serif'],
+          space: ['"Space Grotesk"', 'sans-serif'],
+        },
+      }
+    }
+  }
+</script>
+
+<style>
+  /* ============ COMIC / PERSPECTIVE BASE ============ */
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: #060a07;
+    color: #fff8e6;
+    font-family: "Space Grotesk", sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Halftone dot texture */
+  .halftone {
+    background-image: radial-gradient(rgba(0,0,0,0.35) 1.4px, transparent 1.6px);
+    background-size: 9px 9px;
+  }
+  .halftone-gold {
+    background-image: radial-gradient(rgba(245,197,24,0.18) 1.4px, transparent 1.6px);
+    background-size: 12px 12px;
+  }
+
+  /* The classic hard comic shadow */
+  .cshadow   { box-shadow: 8px 8px 0 #000; }
+  .cshadow-sm{ box-shadow: 5px 5px 0 #000; }
+  .cshadow-gold { box-shadow: 8px 8px 0 #f5c518; }
+  .cshadow-green { box-shadow: 8px 8px 0 #39c04a; }
+  .border-comic { border: 4px solid #000; }
+  .border-comic-3 { border: 3px solid #000; }
+
+  /* Gold gradient text like the banner */
+  .text-goldfoil {
+    background: linear-gradient(180deg,#fff3b0 0%,#f5c518 38%,#c9971a 62%,#8a6410 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: 2px #000;
+    paint-order: stroke fill;
+    filter: drop-shadow(0 3px 0 rgba(0,0,0,0.6));
+  }
+  .text-greenfoil {
+    background: linear-gradient(180deg,#bfffc6 0%,#4dff5a 45%,#1f9e2c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: 2px #000;
+    paint-order: stroke fill;
+  }
+  .stroke-blk { -webkit-text-stroke: 2.5px #000; paint-order: stroke fill; }
+
+  /* Perspective stage */
+  .stage { perspective: 1400px; }
+  .tiltL { transform: rotateY(14deg) rotateX(4deg) rotateZ(-2deg); transform-style: preserve-3d; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .tiltR { transform: rotateY(-14deg) rotateX(4deg) rotateZ(2deg); transform-style: preserve-3d; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .tiltL:hover, .tiltR:hover { transform: rotateY(0) rotateX(0) rotateZ(0) scale(1.03); }
+
+  /* Speech bubble tail */
+  .bubble { position: relative; }
+  .bubble::after {
+    content:""; position:absolute; left:52px; bottom:-24px;
+    border-width:26px 22px 0 0; border-style:solid;
+    border-color:#fff8e6 transparent transparent transparent;
+    filter: drop-shadow(3px 4px 0 #000);
+  }
+
+  /* Comic burst star */
+  .burst {
+    clip-path: polygon(50% 0%,61% 20%,84% 15%,79% 39%,100% 50%,79% 61%,84% 85%,61% 80%,50% 100%,39% 80%,16% 85%,21% 61%,0% 50%,21% 39%,16% 15%,39% 20%);
+  }
+
+  /* Zigzag divider */
+  .zigzag {
+    height: 26px;
+    background:
+      linear-gradient(135deg, #000 50%, transparent 50%) 0 0 / 26px 26px repeat-x,
+      linear-gradient(225deg, #000 50%, transparent 50%) 0 0 / 26px 26px repeat-x;
+  }
+
+  /* Marquee */
+  .marquee { display:flex; white-space:nowrap; animation: scroll 22s linear infinite; }
+  @keyframes scroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* Float bob */
+  .bob { animation: bob 4s ease-in-out infinite; }
+  @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-16px)} }
+  .spin-slow { animation: spin 9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Fixed background layers */
+  .bg-fixed { background-attachment: fixed; background-size: cover; background-position: center; }
+  @media (max-width: 900px){ .bg-fixed { background-attachment: scroll; } }
+
+  /* reveal on scroll */
+  .reveal { opacity:0; transform: translateY(40px); transition: all .7s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in { opacity:1; transform:none; }
+
+  /* nav pill hover */
+  .navlink { transition: transform .15s, color .15s; }
+  .navlink:hover { transform: translateY(-3px) rotate(-2deg); color:#f5c518; }
+
+  ::selection { background:#4dff5a; color:#000; }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 12px; }
+  ::-webkit-scrollbar-track { background:#0a0f0b; }
+  ::-webkit-scrollbar-thumb { background:#f5c518; border:2px solid #000; }
+</style>
+</head>
+
+<body class="font-space antialiased">
+
+<!-- ===================== TOP MARQUEE ===================== -->
+<div class="bg-neon text-black border-b-4 border-black overflow-hidden font-bang tracking-wider text-lg md:text-xl select-none">
+  <div class="marquee py-1.5">
+    <span class="mx-6">🐺 $CASHWOLF</span><span class="mx-6">💵 HUNT THE NEXT BIG MOVE</span>
+    <span class="mx-6">🐺 RUN WITH THE PACK</span><span class="mx-6">💵 TEARS INTO DETERMINATION</span>
+    <span class="mx-6">🐺 SAD EYES • SHARP INSTINCTS</span><span class="mx-6">💵 HUNGER FOR GREEN</span>
+    <span class="mx-6">🐺 $CASHWOLF</span><span class="mx-6">💵 HUNT THE NEXT BIG MOVE</span>
+    <span class="mx-6">🐺 RUN WITH THE PACK</span><span class="mx-6">💵 TEARS INTO DETERMINATION</span>
+    <span class="mx-6">🐺 SAD EYES • SHARP INSTINCTS</span><span class="mx-6">💵 HUNGER FOR GREEN</span>
+  </div>
+</div>
+
+<!-- ===================== NAV ===================== -->
+<header class="sticky top-0 z-50">
+  <nav class="bg-ink/90 backdrop-blur border-b-4 border-black">
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
+      <a href="#hero" class="flex items-center gap-3 group">
+        <img src="logo.png" alt="CASHWOLF" class="w-12 h-12 rounded-full border-comic-3 bg-cream object-cover cshadow-sm group-hover:rotate-6 transition"/>
+        <span class="font-lucky text-2xl md:text-3xl text-goldfoil">CASHWOLF</span>
+      </a>
+
+      <div class="hidden lg:flex items-center gap-7 font-bang text-xl text-cream">
+        <a href="#about" class="navlink">About</a>
+        <a href="#howtobuy" class="navlink">How To Buy</a>
+        <a href="#chart" class="navlink">Chart</a>
+        <a href="#joinus" class="navlink">Join Us</a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a data-link="x" href="#" target="_blank" rel="noopener" aria-label="X"
+           class="w-10 h-10 grid place-items-center bg-black text-white border-comic-3 border-white/20 rounded-lg hover:bg-white hover:text-black transition"><i class="bi bi-twitter-x text-lg"></i></a>
+        <a data-link="tg" href="#" target="_blank" rel="noopener" aria-label="Telegram"
+           class="w-10 h-10 grid place-items-center bg-[#229ED9] text-white border-comic-3 border-black rounded-lg hover:brightness-110 transition"><i class="bi bi-telegram text-lg"></i></a>
+        <a data-link="Uniswap" href="#" target="_blank" rel="noopener"
+           class="hidden sm:inline-flex font-bang text-lg tracking-wide bg-gold text-black px-4 py-2 border-comic-3 rounded-lg cshadow-sm hover:-translate-y-0.5 hover:cshadow transition">BUY NOW</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section id="hero" class="relative min-h-[100svh] flex items-center bg-fixed overflow-hidden"
+         style="background-image: linear-gradient(rgba(3,8,4,.55),rgba(3,8,4,.82)), url('main.png');">
+  <!-- floating coins -->
+  <div class="pointer-events-none absolute inset-0 select-none">
+    <span class="absolute left-[6%] top-[18%] text-4xl bob" style="animation-delay:.2s">🪙</span>
+    <span class="absolute right-[8%] top-[26%] text-5xl bob" style="animation-delay:1.1s">💵</span>
+    <span class="absolute left-[12%] bottom-[16%] text-4xl bob" style="animation-delay:.6s">🪙</span>
+    <span class="absolute right-[14%] bottom-[22%] text-3xl bob" style="animation-delay:1.5s">💵</span>
+  </div>
+
+  <div class="relative max-w-7xl mx-auto px-4 w-full grid lg:grid-cols-2 gap-8 items-center py-16">
+    <!-- text -->
+    <div class="reveal">
+      <div class="inline-block bg-neon text-black font-bang text-lg px-4 py-1 border-comic-3 -rotate-2 cshadow-sm mb-5">
+        Robinhood MEME COIN • $CASHWOLF
+      </div>
+      <h1 class="font-lucky leading-[0.85] text-[clamp(3.4rem,11vw,8rem)] text-goldfoil">CASH<br>WOLF</h1>
+      <p class="mt-6 max-w-lg text-lg md:text-xl text-cream/90 font-space">
+        Sad eyes, sharp instincts, and a hunger for green. 🐺💵
+        The lone wolf is ready to <span class="text-neon font-bold">hunt the next big move.</span>
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a data-link="Uniswap" href="#" target="_blank" rel="noopener"
+           class="group font-bang text-2xl tracking-wide bg-gold text-black px-7 py-3 border-comic rounded-xl cshadow hover:-translate-y-1 hover:cshadow-green transition inline-flex items-center gap-2">
+          <i class="bi bi-lightning-charge-fill group-hover:animate-pulse"></i> BUY ON Uniswap
+        </a>
+        <a href="#chart"
+           class="font-bang text-2xl tracking-wide bg-money text-black px-7 py-3 border-comic rounded-xl cshadow hover:-translate-y-1 transition inline-flex items-center gap-2">
+          <i class="bi bi-graph-up-arrow"></i> LIVE CHART
+        </a>
+      </div>
+
+      <!-- CA pill -->
+      <div class="mt-8 max-w-md">
+        <div class="flex items-center gap-2 bg-black/60 border-comic-3 border-gold/60 rounded-xl px-3 py-2 backdrop-blur">
+          <span class="font-bang text-gold text-lg shrink-0">CA:</span>
+          <code data-ca class="truncate text-cream/90 text-sm md:text-base">—</code>
+          <button data-copy-ca class="ml-auto shrink-0 bg-gold text-black font-bang px-3 py-1 rounded-lg border-comic-3 hover:bg-neon transition text-sm">COPY</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- logo art in 3D -->
+    <div class="reveal stage hidden lg:flex justify-center">
+      <div class="relative tiltR bob">
+        <div class="absolute -inset-8 burst bg-neon/70 spin-slow"></div>
+        <div class="absolute -inset-4 burst bg-gold"></div>
+        <img src="logo.png" alt="CASHWOLF wolf" class="relative w-[26rem] h-[26rem] object-cover rounded-full border-[6px] border-black bg-cream"/>
+        <div class="absolute -bottom-4 -left-6 bg-cream text-black font-bang text-2xl px-5 py-2 border-comic rounded-xl cshadow rotate-[-6deg]">AWOOO! 🐺</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- scroll cue -->
+  <a href="#about" class="absolute bottom-4 left-1/2 -translate-x-1/2 text-gold text-3xl animate-bounce"><i class="bi bi-chevron-double-down"></i></a>
+</section>
+
+<div class="zigzag bg-neon"></div>
+
+<!-- ===================== ABOUT ===================== -->
+<section id="about" class="relative bg-forest halftone-gold py-24 overflow-hidden">
+  <div class="absolute -top-10 right-6 w-40 h-40 burst bg-gold/20 spin-slow hidden md:block"></div>
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center mb-14 reveal">
+      <span class="inline-block bg-black text-neon font-bang text-xl px-5 py-1 border-comic-3 border-neon rotate-1">THE LEGEND</span>
+      <h2 class="font-lucky text-[clamp(2.6rem,7vw,5rem)] text-greenfoil mt-3">MEET THE WOLF</h2>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <!-- tilted comic panel with hero.png -->
+      <div class="reveal stage">
+        <div class="tiltL relative">
+          <div class="absolute -top-5 -left-5 z-10 bg-gold text-black font-bang text-xl px-4 py-1 border-comic rounded-lg cshadow-sm -rotate-6">TRADING FLOOR</div>
+          <img src="hero.png" alt="CASHWOLF trading" class="w-full rounded-2xl border-comic cshadow-gold"/>
+          <div class="absolute -bottom-6 -right-4 bg-black text-neon font-bang text-2xl px-5 py-2 border-comic border-neon rounded-xl rotate-3">EYES ON GREEN 📈</div>
+        </div>
+      </div>
+
+      <!-- speech bubble bio -->
+      <div class="reveal space-y-8">
+        <div class="bubble bg-cream text-ink p-7 rounded-3xl border-comic cshadow">
+          <p class="font-bric text-xl md:text-2xl leading-relaxed">
+            <span class="font-lucky text-money text-2xl md:text-3xl">CASHWOLF</span> is the lovable lone wolf of the crypto wilderness — turning
+            <span class="text-money font-bold">tears into determination</span> and market chaos into
+            <span class="text-gold2 font-bold">meme-powered adventure.</span>
+          </p>
+        </div>
+        <p class="text-cream/90 text-lg md:text-xl leading-relaxed font-space pl-2">
+          With sharp instincts, a loyal community, and an endless hunger for green,
+          CASHWOLF is ready to hunt for opportunities and <span class="text-neon font-bold">run with the pack.</span> 🐺💵
+        </p>
+
+        <!-- traits -->
+        <div class="grid grid-cols-3 gap-3">
+          <div class="bg-black border-comic-3 border-gold rounded-xl p-4 text-center cshadow-sm hover:-translate-y-1 transition">
+            <div class="text-3xl">😢</div><div class="font-bang text-gold text-lg mt-1">SAD EYES</div>
+          </div>
+          <div class="bg-black border-comic-3 border-neon rounded-xl p-4 text-center cshadow-sm hover:-translate-y-1 transition">
+            <div class="text-3xl">🎯</div><div class="font-bang text-neon text-lg mt-1">SHARP INSTINCT</div>
+          </div>
+          <div class="bg-black border-comic-3 border-gold rounded-xl p-4 text-center cshadow-sm hover:-translate-y-1 transition">
+            <div class="text-3xl">💵</div><div class="font-bang text-gold text-lg mt-1">HUNGRY 4 GREEN</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="zigzag bg-gold"></div>
+
+<!-- ===================== HOW TO BUY ===================== -->
+<section id="howtobuy" class="relative py-24 bg-fixed overflow-hidden"
+         style="background-image: linear-gradient(rgba(4,8,5,.86),rgba(4,8,5,.9)), url('background.png');">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center mb-16 reveal">
+      <span class="inline-block bg-neon text-black font-bang text-xl px-5 py-1 border-comic -rotate-2 cshadow-sm">4 EASY STEPS</span>
+      <h2 class="font-lucky text-[clamp(2.6rem,7vw,5rem)] text-goldfoil mt-3">HOW TO JOIN THE PACK</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 stage">
+      <!-- step 1 -->
+      <div class="reveal">
+        <div class="tiltL h-full bg-cream text-ink rounded-2xl border-comic cshadow p-6 flex flex-col hover:tiltL">
+          <div class="w-14 h-14 grid place-items-center bg-gold text-black font-lucky text-2xl rounded-full border-comic mb-4">1</div>
+          <h3 class="font-bang text-2xl text-money">GET A WALLET</h3>
+          <p class="mt-2 font-space text-ink/80">Download <b>Phantom</b> or <b>Solflare</b> from the app store or as a browser extension.</p>
+          <i class="bi bi-wallet2 text-4xl text-gold2 mt-auto pt-4"></i>
+        </div>
+      </div>
+      <!-- step 2 -->
+      <div class="reveal">
+        <div class="tiltR h-full bg-cream text-ink rounded-2xl border-comic cshadow p-6 flex flex-col">
+          <div class="w-14 h-14 grid place-items-center bg-neon text-black font-lucky text-2xl rounded-full border-comic mb-4">2</div>
+          <h3 class="font-bang text-2xl text-money">FUND WITH SOL</h3>
+          <p class="mt-2 font-space text-ink/80">Buy <b>SOL</b> on any exchange and send it to your new Robinhood wallet address.</p>
+          <i class="bi bi-currency-exchange text-4xl text-gold2 mt-auto pt-4"></i>
+        </div>
+      </div>
+      <!-- step 3 -->
+      <div class="reveal">
+        <div class="tiltL h-full bg-cream text-ink rounded-2xl border-comic cshadow p-6 flex flex-col">
+          <div class="w-14 h-14 grid place-items-center bg-gold text-black font-lucky text-2xl rounded-full border-comic mb-4">3</div>
+          <h3 class="font-bang text-2xl text-money">SWAP ON Uniswap</h3>
+          <p class="mt-2 font-space text-ink/80">Connect your wallet to <b>Uniswap</b>, paste the $CASHWOLF CA, and swap SOL for CASHWOLF.</p>
+          <i class="bi bi-lightning-charge-fill text-4xl text-gold2 mt-auto pt-4"></i>
+        </div>
+      </div>
+      <!-- step 4 -->
+      <div class="reveal">
+        <div class="tiltR h-full bg-cream text-ink rounded-2xl border-comic cshadow p-6 flex flex-col">
+          <div class="w-14 h-14 grid place-items-center bg-neon text-black font-lucky text-2xl rounded-full border-comic mb-4">4</div>
+          <h3 class="font-bang text-2xl text-money">HOWL & HODL</h3>
+          <p class="mt-2 font-space text-ink/80">Welcome to the pack! Hold tight, join the community, and hunt the next big move.</p>
+          <i class="bi bi-moon-stars-fill text-4xl text-gold2 mt-auto pt-4"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- buy row -->
+    <div class="mt-14 flex flex-wrap justify-center gap-4 reveal">
+      <a data-link="Uniswap" href="#" target="_blank" rel="noopener"
+         class="font-bang text-2xl bg-gold text-black px-8 py-3 border-comic rounded-xl cshadow hover:-translate-y-1 hover:cshadow-green transition inline-flex items-center gap-2">
+         <i class="bi bi-lightning-charge-fill"></i> BUY ON Uniswap</a>
+      <a data-link="Uniswap" href="#" target="_blank" rel="noopener"
+         class="font-bang text-2xl bg-money text-black px-8 py-3 border-comic rounded-xl cshadow hover:-translate-y-1 transition inline-flex items-center gap-2">
+         <i class="bi bi-rocket-takeoff-fill"></i> VIEW ON Uniswap</a>
+    </div>
+  </div>
+</section>
+
+<div class="zigzag bg-neon"></div>
+
+<!-- ===================== CHART ===================== -->
+<section id="chart" class="relative bg-forest halftone py-24 overflow-hidden">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center mb-12 reveal">
+      <span class="inline-block bg-black text-gold font-bang text-xl px-5 py-1 border-comic border-gold rotate-1">LIVE ON Robinhood</span>
+      <h2 class="font-lucky text-[clamp(2.6rem,7vw,5rem)] text-greenfoil mt-3">THE HUNT, LIVE 📊</h2>
+      <p class="text-cream/80 mt-3 text-lg">Real-time $CASHWOLF price action, powered by DexScreener.</p>
+    </div>
+
+    <!-- comic monitor frame -->
+    <div class="reveal">
+      <div class="bg-black border-comic cshadow-gold rounded-2xl p-3 md:p-4">
+        <div class="flex items-center gap-2 pb-3 px-1">
+          <span class="w-3.5 h-3.5 rounded-full bg-[#ff5f56] border-2 border-black"></span>
+          <span class="w-3.5 h-3.5 rounded-full bg-gold border-2 border-black"></span>
+          <span class="w-3.5 h-3.5 rounded-full bg-neon border-2 border-black"></span>
+          <span class="ml-3 font-bang text-cream/70 tracking-wide">cashwolf/SOL — dexscreener.com</span>
+        </div>
+        <div class="relative w-full overflow-hidden rounded-lg border-2 border-black" style="aspect-ratio: 16/10; min-height: 420px;">
+          <iframe data-embed src="" title="CASHWOLF DexScreener Chart"
+                  class="absolute inset-0 w-full h-full" style="border:0;"></iframe>
+        </div>
+      </div>
+      <div class="mt-6 text-center">
+        <a data-link="dex" href="#" target="_blank" rel="noopener"
+           class="font-bang text-xl bg-neon text-black px-7 py-2.5 border-comic rounded-xl cshadow-sm hover:-translate-y-1 transition inline-flex items-center gap-2">
+           <i class="bi bi-box-arrow-up-right"></i> OPEN FULL CHART ON DEXSCREENER</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="zigzag bg-gold"></div>
+
+<!-- ===================== JOIN US (banner.png here only) ===================== -->
+<section id="joinus" class="relative py-24 bg-ink halftone-gold overflow-hidden">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center mb-12 reveal">
+      <span class="inline-block bg-neon text-black font-bang text-xl px-5 py-1 border-comic -rotate-2 cshadow-sm">RUN WITH THE PACK</span>
+      <h2 class="font-lucky text-[clamp(2.6rem,7vw,5rem)] text-goldfoil mt-3">JOIN THE HOWL</h2>
+    </div>
+
+    <!-- BANNER (only placed here) -->
+    <div class="reveal stage mb-14">
+      <div class="tiltL relative mx-auto max-w-5xl">
+        <div class="absolute -top-4 -left-3 z-10 bg-gold text-black font-bang text-lg px-4 py-1 border-comic rounded-lg -rotate-3 cshadow-sm">OFFICIAL</div>
+        <img src="banner.png" alt="CASHWOLF banner" class="w-full rounded-2xl border-comic cshadow-green"/>
+      </div>
+    </div>
+
+    <!-- social cards -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+      <a data-link="x" href="#" target="_blank" rel="noopener"
+         class="group bg-black text-white rounded-2xl border-comic cshadow p-6 flex flex-col items-center gap-3 hover:-translate-y-2 hover:cshadow-gold transition">
+        <i class="bi bi-twitter-x text-5xl group-hover:scale-110 transition"></i>
+        <span class="font-bang text-2xl">TWITTER / X</span>
+        <span class="text-white/60 text-sm">@cashwolfmeme</span>
+      </a>
+      <a data-link="tg" href="#" target="_blank" rel="noopener"
+         class="group bg-[#229ED9] text-white rounded-2xl border-comic cshadow p-6 flex flex-col items-center gap-3 hover:-translate-y-2 hover:cshadow-gold transition">
+        <i class="bi bi-telegram text-5xl group-hover:scale-110 transition"></i>
+        <span class="font-bang text-2xl">TELEGRAM</span>
+        <span class="text-white/80 text-sm">t.me/cashwolfmeme</span>
+      </a>
+      <a data-link="pumpfun" href="#" target="_blank" rel="noopener"
+         class="group bg-money text-black rounded-2xl border-comic cshadow p-6 flex flex-col items-center gap-3 hover:-translate-y-2 hover:cshadow-gold transition">
+        <i class="bi bi-rocket-takeoff-fill text-5xl group-hover:scale-110 transition"></i>
+        <span class="font-bang text-2xl">Uniswap</span>
+        <span class="text-black/70 text-sm">Buy the dip</span>
+      </a>
+      <a data-link="dex" href="#" target="_blank" rel="noopener"
+         class="group bg-gold text-black rounded-2xl border-comic cshadow p-6 flex flex-col items-center gap-3 hover:-translate-y-2 hover:cshadow-green transition">
+        <i class="bi bi-graph-up-arrow text-5xl group-hover:scale-110 transition"></i>
+        <span class="font-bang text-2xl">DEXSCREENER</span>
+        <span class="text-black/70 text-sm">Track the hunt</span>
+      </a>
+    </div>
+
+    <!-- CA copy strip -->
+    <div class="mt-14 max-w-3xl mx-auto reveal">
+      <div class="bg-cream text-ink rounded-2xl border-comic cshadow p-5 flex flex-col sm:flex-row items-center gap-3">
+        <span class="font-lucky text-money text-xl shrink-0">CONTRACT:</span>
+        <code data-ca class="flex-1 truncate text-center sm:text-left text-sm md:text-base font-space">—</code>
+        <button data-copy-ca class="shrink-0 bg-money text-black font-bang px-5 py-2 rounded-xl border-comic hover:bg-neon transition">COPY CA</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="bg-black border-t-4 border-gold py-10">
+  <div class="max-w-7xl mx-auto px-4 flex flex-col items-center gap-5 text-center">
+    <img src="logo.png" alt="CASHWOLF" class="w-16 h-16 rounded-full border-comic-3 bg-cream bob"/>
+    <div class="font-lucky text-3xl text-goldfoil">CASHWOLF</div>
+    <div class="flex items-center gap-3">
+      <a data-link="x" href="#" target="_blank" rel="noopener" aria-label="X" class="w-11 h-11 grid place-items-center bg-white/10 border-comic-3 border-white/20 rounded-lg hover:bg-white hover:text-black transition"><i class="bi bi-twitter-x text-xl"></i></a>
+      <a data-link="tg" href="#" target="_blank" rel="noopener" aria-label="Telegram" class="w-11 h-11 grid place-items-center bg-[#229ED9] border-comic-3 border-black rounded-lg hover:brightness-110 transition"><i class="bi bi-telegram text-xl"></i></a>
+      <a data-link="pumpfun" href="#" target="_blank" rel="noopener" aria-label="Uniswap" class="w-11 h-11 grid place-items-center bg-money text-black border-comic-3 rounded-lg hover:brightness-110 transition"><i class="bi bi-rocket-takeoff-fill text-xl"></i></a>
+      <a data-link="dex" href="#" target="_blank" rel="noopener" aria-label="DexScreener" class="w-11 h-11 grid place-items-center bg-gold text-black border-comic-3 rounded-lg hover:brightness-110 transition"><i class="bi bi-graph-up-arrow text-xl"></i></a>
+    </div>
+    <p class="text-cream/50 text-sm max-w-xl font-space">
+      $CASHWOLF is a community meme coin with no intrinsic value or expectation of financial return. For entertainment purposes only. 🐺💵
+    </p>
+    <p class="text-cream/30 text-xs">© 2026 CASHWOLF — The lone wolf hunts on. Awoo.</p>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   ⚡ ONE-STOP CONFIG — patch the Contract Address + Pair Address here.
+   Both Uniswap / pumpswap links AND the dexscreener chart update at once.
+   ===================================================================== */
+const CONFIG = {
+  // Robinhood token contract address (mint) — used for Uniswap + pumpswap buy links + CA display
+  CA:   "0x652f53969Ecd3058D0Bac3A4192239D6C2Ad388C",
+  // DexScreener pair (pool) address on Robinhood — used for the chart embed + dex link
+  PAIR: "0x2d81b446697ae304df45a1db9670e18d2c87f8b8",
+
+  // socials (already set)
+  X:  "https://x.com/cashwolfmeme",
+  TG: "https://t.me/cashwolfmeme",
+};
+
+(function () {
+  const SOL_MINT = "So11111111111111111111111111111111111111112";
+  const ca = CONFIG.CA, pair = CONFIG.PAIR;
+
+  const links = {
+    x:        CONFIG.X,
+    tg:       CONFIG.TG,
+    pumpfun:  `https://app.uniswap.org/swap?inputCurrency=${ca}&chain=robinhood`,
+    pumpswap: `https://app.uniswap.org/swap?inputCurrency=${ca}&chain=robinhood`,
+    dex:      `https://dexscreener.com/robinhood/${pair}`,
+  };
+
+  // apply links
+  document.querySelectorAll('[data-link]').forEach(el => {
+    const key = el.getAttribute('data-link');
+    if (links[key]) el.setAttribute('href', links[key]);
+  });
+
+  // dexscreener embed
+  const embed = `https://dexscreener.com/robinhood/${pair}?embed=1&loadChartSettings=0&trades=0&tabs=0&info=0&chartLeftToolbar=0&chartDefaultOnMobile=1&chartTheme=dark&theme=dark&chartStyle=0&chartType=usd&interval=15`;
+  document.querySelectorAll('[data-embed]').forEach(f => f.setAttribute('src', embed));
+
+  // CA display + copy
+  document.querySelectorAll('[data-ca]').forEach(el => el.textContent = ca);
+  document.querySelectorAll('[data-copy-ca]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      navigator.clipboard.writeText(ca).then(() => {
+        const t = btn.textContent; btn.textContent = 'COPIED! ✓';
+        setTimeout(() => btn.textContent = t, 1400);
+      });
+    });
+  });
+
+  // reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>
